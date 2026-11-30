@@ -59,6 +59,38 @@ def buscar_elemento(datos):
     print("No se encontró ninguna serie con ese título.")
     return None
 
+# Esta función busca un serie por su título y permite modificar estado y nota
+def modificar_elemento(datos):
+
+    print("\n**** MODIFICAR SERIE ****")
+    titulo_modificacion = input("Título de la serie que quieres modificar: ").strip().lower()
+
+    # Este for recorre las series y cuando encuentra el título que coincide procede con las modificaciones
+    # Si la serie no existe, devuelve un mensaje y no entra en el if
+    for serie in datos:
+        if serie["titulo"].lower() == titulo_modificacion:
+            print(f"Datos actuales -> Estado: {serie['estado']} | Nota: {serie['nota']}/10")
+
+            nuevo_estado = input("Nuevo estado (Pendiente / Viendo / Completada): ").strip()
+            if nuevo_estado != "":
+                serie["estado"] = nuevo_estado
+            
+            # Ahora hago otro try except para controlar errores con la nota
+            try:
+                nueva_nota = int(input("Nueva nota (0 a 10): "))
+                if nueva_nota >= 0 and nueva_nota <= 10:
+                    serie["nota"] = nueva_nota
+                else:
+                    print("Aviso: Nota fuera de rango (0-10). Se mantiene la anterior.")
+            except ValueError:
+                print("Error: No has introducido un número entero. Se mantiene la nota anterior.")
+
+            print("Serie actualizada correctamente.")
+            return
+
+    print("No existe ninguna serie con ese título.")
+
+
 
 
 # Este va a ser el menú principal, el cual se mostrará hasta que el usuario elija "Salir"
