@@ -111,6 +111,10 @@ def ejecutar_menu():
 
         if opcion == "1":
             insertar_elemento(series)
+        elif opcion == "2":
+            buscar_elemento(series)
+        elif opcion == "3":
+            modificar_elemento(series)
         else:
             print("Opción no válida. Escribe un número del 1 al 6.")
 
