@@ -41,7 +41,23 @@ def insertar_elemento(datos)
     datos.append(nueva_serie)
     print(f"Serie '{titulo}' añadida con éxito.")
 
+# Esta función busca una serie por su título, la devuelve en caso de que exista
+def buscar_elemento(datos):
 
+    print("\n**** BUSCAR SERIE ****")
+    criterio = input("Introduce el título de la serie a buscar: ").strip().lower() # Lo pongo a minúsculas para que las mayúsculas no afecten en la búsqueda
+
+    for serie in datos:
+        if serie["titulo"].lower() == criterio:
+            print(
+                f"Encontrada -> Título: {serie['titulo']} | "
+                f"Género: {serie['genero']} | Estado: {serie['estado']} | "
+                f"Nota: {serie['nota']}/10"
+            )
+            return serie
+
+    print("No se encontró ninguna serie con ese título.")
+    return None
 
 
 
