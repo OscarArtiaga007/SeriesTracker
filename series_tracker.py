@@ -90,7 +90,18 @@ def modificar_elemento(datos):
 
     print("No existe ninguna serie con ese título.")
 
+# Esta función busca la serie que queramos por su título y la elimina de la lista, si no existe devuelve un mensaje
+def eliminar_elemento(datos):
 
+    print("\n**** ELIMINAR SERIE ****")
+    titulo_borrar = input("Título de la serie a eliminar: ").strip().lower()
+
+    for serie in datos:
+        if serie["titulo"].lower() == titulo_borrar
+            datos.remove(serie)
+            print(f"Serie '{serie['titulo']}' eliminada correctamente.")
+    
+    print("Error: No se puede eliminar porque esa serie no existe en la lista.")
 
 
 # Este va a ser el menú principal, el cual se mostrará hasta que el usuario elija "Salir"
