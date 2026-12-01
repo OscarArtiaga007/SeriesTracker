@@ -158,4 +158,5 @@ def ejecutar_menu():
         else:
             print("Opción no válida. Escribe un número del 1 al 6.")
 
-ejecutar_menu()
+if __name__ == "__main__":
+    ejecutar_menu()
