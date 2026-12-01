@@ -6,8 +6,8 @@ series = []
 
 # A partir de aquí voy a definir las funciones para insertar, buscar, modificar, borrar y listar.
 
-#Esta función pide los datos por teclado y los añade a la lista
-def insertar_elemento(datos)
+# Esta función pide los datos por teclado y los añade a la lista
+def insertar_elemento(datos):
 
     print("\n**** AÑADIR NUEVA SERIE ****")
 
@@ -21,31 +21,34 @@ def insertar_elemento(datos)
         genero = "Sin especificar"
 
     estado = input("Estado (Pendiente / Viendo / Completada): ").strip()
-    if estado = ""
+    if estado == "":
         estado = "Pendiente"
 
-    while True
+    while True:
         try:
             nota = int(input("Nota del 1 al 10 (0 si aún no la has visto): "))
             if nota >= 0 and nota <= 10:
                 break
             else:
                 print("Error: Debes introducir un número entero entre 0 y 10.")
-
+        except ValueError:
+            print("Error: Debes introducir un número entero válido.")
+        
     nueva_serie = {
         "titulo": titulo,
         "genero": genero,
         "estado": estado,
-        "nota": nota,
+        "nota": nota
     }
     datos.append(nueva_serie)
     print(f"Serie '{titulo}' añadida con éxito.")
+
 
 # Esta función busca una serie por su título, la devuelve en caso de que exista
 def buscar_elemento(datos):
 
     print("\n**** BUSCAR SERIE ****")
-    criterio = input("Introduce el título de la serie a buscar: ").strip().lower() # Lo pongo a minúsculas para que las mayúsculas no afecten en la búsqueda
+    criterio = input("Introduce el título de la serie a buscar: ").strip().lower() # Lo pongo a minúscula para que las mayus no afecten
 
     for serie in datos:
         if serie["titulo"].lower() == criterio:
@@ -59,7 +62,8 @@ def buscar_elemento(datos):
     print("No se encontró ninguna serie con ese título.")
     return None
 
-# Esta función busca un serie por su título y permite modificar estado y nota
+
+# Esta función busca una serie por su título y permite modificar estado y nota
 def modificar_elemento(datos):
 
     print("\n**** MODIFICAR SERIE ****")
@@ -90,6 +94,7 @@ def modificar_elemento(datos):
 
     print("No existe ninguna serie con ese título.")
 
+
 # Esta función busca la serie que queramos por su título y la elimina de la lista, si no existe devuelve un mensaje
 def eliminar_elemento(datos):
 
@@ -97,11 +102,28 @@ def eliminar_elemento(datos):
     titulo_borrar = input("Título de la serie a eliminar: ").strip().lower()
 
     for serie in datos:
-        if serie["titulo"].lower() == titulo_borrar
+        if serie["titulo"].lower() == titulo_borrar:
             datos.remove(serie)
             print(f"Serie '{serie['titulo']}' eliminada correctamente.")
-    
+            return
+            
     print("Error: No se puede eliminar porque esa serie no existe en la lista.")
+
+
+def mostrar_todos(datos):
+
+    print("\n**** LISTADO DE TODAS LAS SERIES ****")
+    if len(datos) == 0:
+        print("Todavía no hay series guardadas.")
+        return
+    
+    i = 1
+    for serie in datos:
+        print(
+            f"{i}. {serie['titulo']} | Género: {serie['genero']} | "
+            f"Estado: {serie['estado']} | Nota: {serie['nota']}/10"
+        )
+        i += 1
 
 
 # Este va a ser el menú principal, el cual se mostrará hasta que el usuario elija "Salir"
@@ -125,7 +147,14 @@ def ejecutar_menu():
         elif opcion == "2":
             buscar_elemento(series)
         elif opcion == "3":
-            modificar_elemento(series)
+            modificar_elemento(series) 
+        elif opcion == "4":
+            eliminar_elemento(series) 
+        elif opcion == "5":
+            mostrar_todos(series)
+        elif opcion == "6":
+            print("Saliendo del programa. :D ")
+            break
         else:
             print("Opción no válida. Escribe un número del 1 al 6.")
 
